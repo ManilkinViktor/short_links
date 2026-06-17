@@ -1,8 +1,10 @@
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
-from sqlalchemy.ext.asyncio import AsyncSession
+from redis.asyncio import Redis
 
-from app.core.deps import get_db
+from app.core.deps import get_redis, get_uow
+from app.core.utils import client_ip
+from app.core.uow import UnitOfWork
 from app.services.redirect_service import RedirectService
 
 router = APIRouter(tags=["redirect"])
@@ -15,24 +17,20 @@ h1{font-size:2rem}p{color:#666}a{color:#2563eb}</style></head>
 <a href="/">← На главную</a></body></html>"""
 
 
-def _client_ip(request: Request) -> str:
-    forwarded = request.headers.get("X-Forwarded-For")
-    if forwarded:
-        return forwarded.split(",")[0].strip()
-    return request.client.host if request.client else "unknown"
-
-
 @router.get("/r/{short_code}", response_model=None)
 async def redirect(
     short_code: str,
     request: Request,
-    db: AsyncSession = Depends(get_db),
+    uow: UnitOfWork = Depends(get_uow),
+    redis: Redis = Depends(get_redis),
 ) -> RedirectResponse | HTMLResponse:
-    ip = _client_ip(request)
+    ip = client_ip(request)
     user_agent = request.headers.get("User-Agent")
 
-    target = await RedirectService(db).resolve(short_code, ip, user_agent)
+    target = await RedirectService(uow, redis).resolve(short_code, ip, user_agent)
     if target is None:
         return HTMLResponse(content=_NOT_FOUND_HTML, status_code=404)
 
-    return RedirectResponse(url=target, status_code=301)
+    response = RedirectResponse(url=target, status_code=301)
+    response.headers["Cache-Control"] = "no-store"
+    return response

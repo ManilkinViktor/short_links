@@ -56,4 +56,16 @@ class LinkRead(BaseModel):
     original_url: str
     expires_at: datetime | None
     created_at: datetime
+    is_active: bool
     short_url: str
+
+
+class DayCount(BaseModel):
+    date: str
+    count: int
+
+
+class LinkStats(BaseModel):
+    total_clicks: int
+    unique_ips: int
+    clicks_by_day: list[DayCount]
