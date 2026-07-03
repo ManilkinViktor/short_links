@@ -7,10 +7,10 @@ from datetime import datetime, timedelta, timezone
 from fastapi import HTTPException
 from redis.asyncio import Redis
 
-from app.core.config import settings
-from app.core.uow import UnitOfWork
-from app.models.link import Link
-from app.schemas.link import LinkCreate, LinkStats
+from src.core.config import settings
+from src.core.uow import UnitOfWork
+from src.models.link import Link
+from src.schemas.link import LinkCreate, LinkStats
 
 logger = logging.getLogger(__name__)
 

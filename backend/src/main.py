@@ -8,10 +8,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from tenacity import before_sleep_log, retry, stop_after_attempt, wait_exponential
 
-from app.api.redirect import router as redirect_router
-from app.api.v1 import router as v1_router
-from app.core.config import settings
-from app.core.logging import setup_logging, shutdown_logging
+from src.api.redirect import router as redirect_router
+from src.api.v1 import router as v1_router
+from src.core.config import settings
+from src.core.logging import setup_logging, shutdown_logging
 
 setup_logging(debug=settings.DEBUG)
 logger = logging.getLogger(__name__)
@@ -40,7 +40,7 @@ async def _ping_redis(redis) -> None:
 
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncGenerator[None, None]:
-    from app.core.deps import engine, redis_client
+    from src.core.deps import engine, redis_client
 
     logger.info("Starting up %s", settings.APP_NAME)
 

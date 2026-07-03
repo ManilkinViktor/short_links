@@ -6,10 +6,10 @@ from fastapi import Cookie, Depends, HTTPException, status
 from redis.asyncio import Redis
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-from app.core.config import settings
-from app.core.security import decode_access_token
-from app.core.uow import UnitOfWork
-from app.models.user import User
+from src.core.config import settings
+from src.core.security import decode_access_token
+from src.core.uow import UnitOfWork
+from src.models.user import User
 
 engine = create_async_engine(settings.DATABASE_URL, echo=settings.DEBUG)
 AsyncSessionLocal = async_sessionmaker(engine, expire_on_commit=False)

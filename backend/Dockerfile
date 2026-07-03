@@ -13,4 +13,4 @@ COPY . .
 
 
 EXPOSE 8000
-CMD ["sh", "-c", "alembic upgrade head && python3 src/main.py"]
+CMD ["sh", "-c", "alembic upgrade head && python -m src.main"]

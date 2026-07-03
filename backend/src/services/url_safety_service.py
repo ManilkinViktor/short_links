@@ -7,7 +7,7 @@ from urllib.parse import urlparse
 from fastapi import HTTPException
 from redis.asyncio import Redis
 
-from app.core.config import settings
+from src.core.config import settings
 
 logger = logging.getLogger(__name__)
 

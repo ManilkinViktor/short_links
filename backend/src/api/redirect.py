@@ -2,10 +2,10 @@ from fastapi import APIRouter, Depends, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 from redis.asyncio import Redis
 
-from app.core.deps import get_redis, get_uow
-from app.core.utils import client_ip
-from app.core.uow import UnitOfWork
-from app.services.redirect_service import RedirectService
+from src.core.deps import get_redis, get_uow
+from src.core.utils import client_ip
+from src.core.uow import UnitOfWork
+from src.services.redirect_service import RedirectService
 
 router = APIRouter(tags=["redirect"])
 

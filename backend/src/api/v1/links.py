@@ -3,16 +3,16 @@ import uuid
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from redis.asyncio import Redis
 
-from app.core.deps import get_optional_user, get_redis, get_uow
-from app.core.utils import client_ip
-from app.core.uow import UnitOfWork
-from app.models.link import Link
-from app.models.user import User
-from app.schemas.link import LinkCreate, LinkRead, LinkStats
-from app.services.link_service import LinkService
-from app.services.rate_limit_service import RateLimitService
-from app.services.url_safety_service import UrlSafetyService
-from app.core.config import settings
+from src.core.deps import get_optional_user, get_redis, get_uow
+from src.core.utils import client_ip
+from src.core.uow import UnitOfWork
+from src.models.link import Link
+from src.models.user import User
+from src.schemas.link import LinkCreate, LinkRead, LinkStats
+from src.services.link_service import LinkService
+from src.services.rate_limit_service import RateLimitService
+from src.services.url_safety_service import UrlSafetyService
+from src.core.config import settings
 
 router = APIRouter(prefix="/links", tags=["links"])
 

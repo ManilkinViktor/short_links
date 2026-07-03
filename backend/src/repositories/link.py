@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, timezone
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models.link import Link, LinkClick
+from src.models.link import Link, LinkClick
 
 
 class LinkRepository:

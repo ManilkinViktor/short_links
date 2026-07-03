@@ -2,8 +2,8 @@ import logging
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.repositories.link import LinkClickRepository, LinkRepository
-from app.repositories.user import UserRepository
+from src.repositories.link import LinkClickRepository, LinkRepository
+from src.repositories.user import UserRepository
 
 logger = logging.getLogger(__name__)
 

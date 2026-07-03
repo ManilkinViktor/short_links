@@ -3,12 +3,11 @@ import logging
 from fastapi import APIRouter, Cookie, Depends, Response, status
 from fastapi.responses import RedirectResponse
 
-from app.core.config import settings
-from app.core.deps import get_current_user, get_redis, get_uow
-from app.core.uow import UnitOfWork
-from app.models.user import User
-from app.schemas.user import UserRead
-from app.services.auth_service import AuthService
+from src.core.config import settings
+from src.core.deps import get_current_user, get_redis, get_uow
+from src.models.user import User
+from src.schemas.user import UserRead
+from src.services.auth_service import AuthService
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 logger = logging.getLogger(__name__)

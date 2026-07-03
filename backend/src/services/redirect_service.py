@@ -6,8 +6,8 @@ from datetime import datetime, timezone
 
 from redis.asyncio import Redis
 
-from app.core.uow import UnitOfWork
-from app.models.link import LinkClick
+from src.core.uow import UnitOfWork
+from src.models.link import LinkClick
 
 logger = logging.getLogger(__name__)
 

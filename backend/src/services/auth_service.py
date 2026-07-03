@@ -8,11 +8,11 @@ import httpx
 from pydantic import ValidationError
 from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_exponential
 
-from app.core.config import settings
-from app.core.security import create_access_token, create_refresh_token
-from app.core.uow import UnitOfWork
-from app.models.user import User
-from app.schemas.oauth import (
+from src.core.config import settings
+from src.core.security import create_access_token, create_refresh_token
+from src.core.uow import UnitOfWork
+from src.models.user import User
+from src.schemas.oauth import (
     GitHubEmail,
     GitHubTokenResponse,
     GitHubUser,
