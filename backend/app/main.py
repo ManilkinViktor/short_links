@@ -2,6 +2,7 @@ import logging
 from contextlib import asynccontextmanager
 from typing import AsyncGenerator
 
+import uvicorn
 from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
@@ -59,7 +60,13 @@ async def lifespan(_: FastAPI) -> AsyncGenerator[None, None]:
     shutdown_logging()
 
 
-app = FastAPI(title=settings.APP_NAME, lifespan=lifespan)
+app = FastAPI(
+    title=settings.APP_NAME,
+    lifespan=lifespan,
+    docs_url=None,
+    redoc_url=None,
+    openapi_url=None,
+)
 
 app.add_middleware(
     CORSMiddleware,
@@ -90,3 +97,12 @@ async def security_headers(request: Request, call_next) -> Response:
 
 app.include_router(v1_router, prefix="/api/v1")
 app.include_router(redirect_router)
+
+if __name__ == '__main__':
+    uvicorn.run(
+        app,
+        host='0.0.0.0',
+        port=8000,
+        proxy_headers=True,
+        forwarded_allow_ips="*",
+    )

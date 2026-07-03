@@ -23,16 +23,18 @@ function LinkRow({ link, onDelete, onStats }: LinkRowProps) {
 
   return (
     <tr>
-      <td>
+      <td data-label="Короткая ссылка">
         <a href={link.short_url} target="_blank" rel="noopener noreferrer" className="short-url">
           {link.short_url}
         </a>
       </td>
-      <td className="original-url" title={link.original_url}>
+      <td data-label="Оригинал" className="original-url" title={link.original_url}>
         {link.original_url.length > 60 ? link.original_url.slice(0, 60) + "…" : link.original_url}
       </td>
-      <td>{link.expires_at ? new Date(link.expires_at).toLocaleDateString("ru-RU") : <InfinityIcon />}</td>
-      <td>
+      <td data-label="Истекает">
+        {link.expires_at ? new Date(link.expires_at).toLocaleDateString("ru-RU") : <InfinityIcon />}
+      </td>
+      <td data-label="Действия">
         <button onClick={() => onStats(link)} className="action-btn">Статистика</button>
         <button onClick={handleDelete} disabled={deleting} className="action-btn action-btn--danger">
           {deleting ? "…" : "Удалить"}

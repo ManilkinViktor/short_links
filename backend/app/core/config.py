@@ -4,7 +4,7 @@ from dotenv import find_dotenv
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=find_dotenv(usecwd=False, raise_error_if_not_found=True),
+        env_file=find_dotenv(raise_error_if_not_found=True),
         extra="ignore",
     )
 
@@ -22,16 +22,16 @@ class Settings(BaseSettings):
     BASE_URL: str = ...
 
     # OAuth
-    GOOGLE_CLIENT_ID: str = ""
-    GOOGLE_CLIENT_SECRET: str = ""
-    GITHUB_CLIENT_ID: str = ""
-    GITHUB_CLIENT_SECRET: str = ""
+    GOOGLE_CLIENT_ID: str = ...
+    GOOGLE_CLIENT_SECRET: str = ...
+    GITHUB_CLIENT_ID: str = ...
+    GITHUB_CLIENT_SECRET: str = ...
 
     # JWT
-    JWT_SECRET: str = "changeme-use-a-strong-secret-in-production"
-    JWT_ALGORITHM: str = "HS256"
-    ACCESS_TOKEN_TTL_MINUTES: int = 30
-    REFRESH_TOKEN_TTL_DAYS: int = 30
+    JWT_SECRET: str = ...
+    JWT_ALGORITHM: str = ...
+    ACCESS_TOKEN_TTL_MINUTES: int = ...
+    REFRESH_TOKEN_TTL_DAYS: int = ...
 
     # URL safety
     BLOCKED_DOMAINS: str = ""  # comma-separated list

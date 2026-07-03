@@ -248,6 +248,6 @@ dist/
 
 ### Local env
 .env
-postgres_data
-redis_data
-.claude
+.env.prod
+pgdata/
+redis_data/

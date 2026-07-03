@@ -1,0 +1,64 @@
+services:
+  backend:
+    build: ./backend
+    env_file:
+      - .env
+    networks:
+      - shared-network
+      - app-network
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    networks:
+      - shared-network
+    restart: unless-stopped
+
+
+  db:
+    image: postgres:16-alpine
+    env_file:
+      - .env
+    environment:
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - ./pgdata:/var/lib/postgresql/data/pgdata
+    networks:
+      - app-network
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${DB_USER} -d ${DB_NAME}']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+    restart: unless-stopped
+    tty: true
+    stdin_open: true
+
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - ./redis_data:/data
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  redis_data:
+
+networks:
+  shared-network:
+    external: true
+  app-network:
+    driver: bridge

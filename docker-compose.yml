@@ -1,17 +1,8 @@
 services:
   backend:
     build: ./backend
-    command: >
-      sh -c "alembic upgrade head &&
-             uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
-    volumes:
-      - ./backend:/app
-      - ./.env:/app/.env
-    environment:
-      DATABASE_URL: postgresql+asyncpg://postgres:postgres@db:5432/shortlinks
-      REDIS_URL: redis://redis:6379
-      FRONTEND_URL: http://localhost:5173
-      BASE_URL: http://localhost:8001
+    env_file:
+      - .env
     depends_on:
       db:
         condition: service_healthy
@@ -31,12 +22,12 @@ services:
 
   db:
     image: postgres:16-alpine
+    env_file:
+      - .env
     environment:
-      POSTGRES_DB: shortlinks
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      PGDATA: /var/lib/postgresql/data/pgdata
     volumes:
-      - ./postgres_data:/var/lib/postgresql/data
+      - ./pgdata:/var/lib/postgresql/data/pgdata
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 5s
@@ -54,5 +45,5 @@ services:
       retries: 5
 
 volumes:
-  postgres_data:
+  pgdata:
   redis_data:
